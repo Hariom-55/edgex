@@ -1,0 +1,68 @@
+import { FACULTY_ASSETS } from '../assets';
+
+export const FACULTY_MEMBERS = [
+  {
+    name: 'CA Shashi Singh',
+    subject: 'Income Tax',
+    designation: 'Chartered Accountant',
+    image: FACULTY_ASSETS.caShashiSingh,
+    imageAlt: 'Portrait placeholder for CA Shashi Singh',
+    isFounder: false,
+  },
+  {
+    name: 'CA/CS Nimeet Piti',
+    subject: 'Costing',
+    designation: 'CA & Company Secretary',
+    image: FACULTY_ASSETS.caCsNimeetPiti,
+    imageAlt: 'Portrait placeholder for CA/CS Nimeet Piti',
+    isFounder: false,
+  },
+  {
+    name: 'CA Dharmesh Sampat',
+    subject: 'Audit & Financial Mgmt',
+    designation: 'Chartered Accountant',
+    image: FACULTY_ASSETS.caDharmeshSampat,
+    imageAlt: 'Portrait placeholder for CA Dharmesh Sampat',
+    isFounder: false,
+  },
+  {
+    name: 'Jignesh Chedda',
+    subject: 'Strategic Management',
+    designation: 'Subject Expert',
+    image: FACULTY_ASSETS.jigneshChedda,
+    imageAlt: 'Portrait placeholder for Jignesh Chedda',
+    isFounder: false,
+  },
+  {
+    name: 'CA Paresh Dalal',
+    subject: 'Accounts',
+    designation: 'Chartered Accountant',
+    image: FACULTY_ASSETS.caPareshDalal,
+    imageAlt: 'Portrait placeholder for CA Paresh Dalal',
+    isFounder: false,
+  },
+  {
+    name: 'Rohit Shroff',
+    subject: 'Faculty',
+    designation: 'Subject Expert',
+    image: FACULTY_ASSETS.rohitShroff,
+    imageAlt: 'Portrait placeholder for Rohit Shroff',
+    isFounder: false,
+  },
+  {
+    name: 'Neeraj Sharma',
+    subject: 'Faculty',
+    designation: 'Subject Expert',
+    image: FACULTY_ASSETS.neerajSharma,
+    imageAlt: 'Portrait placeholder for Neeraj Sharma',
+    isFounder: false,
+  },
+  {
+    name: 'CA/CS Nihal Bhatt',
+    subject: 'Founder',
+    designation: 'CA & Company Secretary',
+    image: FACULTY_ASSETS.caCsNihalBhatt,
+    imageAlt: 'Portrait placeholder for CA/CS Nihal Bhatt',
+    isFounder: true,
+  },
+];

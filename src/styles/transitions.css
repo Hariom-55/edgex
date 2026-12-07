@@ -1,0 +1,125 @@
+/* ---- Gradual dark <-> light section transitions ----
+   Swan Wing (#F5F0E9) -> Shellstone (#D9CBC2) -> (blend) -> Sapphire (#3C507D) -> Royal Blue (#112250)
+   8 gradient stops so there are no visible horizontal colour bands or abrupt seams. */
+
+:root {
+  --fade-h: 150px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --fade-h: 220px;
+  }
+}
+
+/* 1. Hero (dark) -> About (Swan Wing / warm cream) */
+#hero {
+  padding-bottom: calc(var(--fade-h) + 24px);
+}
+
+#hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: var(--fade-h);
+  background: linear-gradient(
+    to bottom,
+    rgba(60, 80, 125, 0) 0%,
+    #3C507D 26%,
+    #5F6C92 38%,
+    #8B8EA0 50%,
+    #B7B1B4 62%,
+    #D9CBC2 74%,
+    #E4D9D0 87%,
+    #F5F0E9 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 2 & 3. Courses (sand-alt) -> Faculty (dark) -> Why EdgeX (Swan Wing) */
+section#faculty {
+  position: relative;
+  padding-top: calc(var(--fade-h) + 24px);
+  padding-bottom: calc(var(--fade-h) + 24px);
+}
+
+section#faculty::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: var(--fade-h);
+  background: linear-gradient(
+    to bottom,
+    #EDE5DD 0%,
+    #E4D9D0 10%,
+    #D9CBC2 22%,
+    #B7B1B4 34%,
+    #8B8EA0 46%,
+    #5F6C92 60%,
+    #3C507D 74%,
+    rgba(60, 80, 125, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+section#faculty::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: var(--fade-h);
+  background: linear-gradient(
+    to bottom,
+    rgba(60, 80, 125, 0) 0%,
+    #3C507D 26%,
+    #5F6C92 38%,
+    #8B8EA0 50%,
+    #B7B1B4 62%,
+    #D9CBC2 74%,
+    #E4D9D0 87%,
+    #F5F0E9 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 4. Contact (sand-alt) -> Footer (dark) */
+footer.bg-navy {
+  position: relative;
+  padding-top: calc(var(--fade-h) * 0.6 + 40px);
+}
+
+footer.bg-navy::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: calc(var(--fade-h) * 0.6);
+  background: linear-gradient(
+    to bottom,
+    #EDE5DD 0%,
+    #E4D9D0 10%,
+    #D9CBC2 22%,
+    #B7B1B4 34%,
+    #8B8EA0 46%,
+    #5F6C92 60%,
+    #3C507D 74%,
+    rgba(60, 80, 125, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Light <-> light seams: subtle inset blend between Swan Wing and sand-alt */
+body section.bg-soft-white + section.bg-white,
+body section.bg-white + section.bg-soft-white {
+  box-shadow: inset 0 24px 24px -24px rgba(17, 34, 80, 0.06);
+}

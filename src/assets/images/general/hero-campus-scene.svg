@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" fill="none">
+  <defs>
+    <linearGradient id="bgHero" x1="0" y1="0" x2="400" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3C507D" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#3C507D" stop-opacity="0.06" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="380" rx="24" fill="url(#bgHero)" />
+  <rect x="24" y="24" width="352" height="332" rx="18" stroke="#E0C58F" stroke-opacity="0.14" stroke-dasharray="6 6" />
+  <circle cx="200" cy="144" r="46" fill="#E0C58F" fill-opacity="0.14" stroke="#E0C58F" stroke-opacity="0.28" stroke-width="1.5" />
+  <path d="M164 138l36-16 36 16-36 16-36-16z" stroke="#E0C58F" stroke-width="2" stroke-linejoin="round" />
+  <path d="M178 145v15c0 6 10 11 22 11s22-5 22-11v-15" stroke="#E0C58F" stroke-width="2" stroke-linecap="round" />
+  <path d="M236 138v18" stroke="#E0C58F" stroke-width="2" stroke-linecap="round" />
+  <text x="200" y="226" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" fill-opacity="0.45">Professional Photography</text>
+  <text x="200" y="248" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#D9CBC2" fill-opacity="0.32">Campus / Classroom Scene</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" fill="none">
+  <rect width="120" height="96" rx="12" fill="#1E2B50" />
+  <circle cx="60" cy="40" r="18" stroke="#E0C58F" stroke-width="2.5" />
+  <ellipse cx="60" cy="40" rx="8" ry="18" stroke="#E0C58F" stroke-width="2" />
+  <path d="M42 40h36" stroke="#E0C58F" stroke-width="2" />
+  <text x="60" y="80" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#D9CBC2">ACCA INDIA</text>
+</svg>
