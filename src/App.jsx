@@ -4,10 +4,12 @@ import MobileMenu from './components/MobileMenu';
 import Navbar from './components/Navbar';
 import { BLOG_POST_BY_ROUTE } from './data/blogPosts';
 import { COURSE_PAGES, COURSE_ROUTE_LIST } from './data/coursePagesData';
+import { LEGAL_PAGES, LEGAL_ROUTE_ALIASES } from './data/legalPagesData';
 import AboutPage from './pages/AboutPage';
 import BlogPage from './pages/BlogPage';
 import BlogPostPage from './pages/BlogPostPage';
 import CourseDetailPage from './pages/CourseDetailPage';
+import LegalPage from './pages/LegalPage';
 import About from './sections/About';
 import Contact from './sections/Contact';
 import Courses from './sections/Courses';
@@ -52,6 +54,8 @@ export default function App() {
       document.title = 'Uncategorized Articles — EdgeX Learning';
     } else if (BLOG_POST_BY_ROUTE[currentRoute]) {
       document.title = `${BLOG_POST_BY_ROUTE[currentRoute].title} — EdgeX Learning`;
+    } else if (LEGAL_PAGES[LEGAL_ROUTE_ALIASES[currentRoute] || currentRoute]) {
+      document.title = LEGAL_PAGES[LEGAL_ROUTE_ALIASES[currentRoute] || currentRoute].pageTitle;
     } else {
       document.title = 'EdgeX Learning — Premium Coaching for CA, ACCA, CFA & Commerce';
     }
@@ -137,6 +141,7 @@ export default function App() {
 
   const activeCourse = COURSE_PAGES[currentRoute] || null;
   const activePost = BLOG_POST_BY_ROUTE[currentRoute] || null;
+  const activeLegalPage = LEGAL_PAGES[LEGAL_ROUTE_ALIASES[currentRoute] || currentRoute] || null;
   const isBlogIndexRoute =
     currentRoute === '/blog' ||
     currentRoute === '/category/blog' ||
@@ -154,7 +159,9 @@ export default function App() {
         ? 'course'
         : isBlogIndexRoute || activePost
           ? 'blog'
-          : 'home';
+          : activeLegalPage
+            ? 'legal'
+            : 'home';
 
   return (
     <>
@@ -185,6 +192,13 @@ export default function App() {
           <AboutPage onNavigateHome={navigateHome} />
         ) : activeCourse ? (
           <CourseDetailPage course={activeCourse} onEnquire={handleCourseEnquire} />
+        ) : activeLegalPage ? (
+          <LegalPage
+            key={activeLegalPage.route}
+            page={activeLegalPage}
+            onNavigateHome={navigateHome}
+            onNavigateRoute={navigateRoute}
+          />
         ) : activePost ? (
           <BlogPostPage
             key={activePost.slug}
@@ -223,6 +237,7 @@ export default function App() {
         onNavigateAbout={navigateAbout}
         onNavigateCourse={navigateCourse}
         onNavigateBlog={() => navigateBlog()}
+        onNavigateRoute={navigateRoute}
       />
     </>
   );

@@ -12,6 +12,7 @@ export default function Footer({
   onNavigateAbout,
   onNavigateCourse,
   onNavigateBlog,
+  onNavigateRoute,
 }) {
   const handleNavClick = (event, href) => {
     event.preventDefault();
@@ -24,6 +25,15 @@ export default function Footer({
       return;
     }
     onNavigateHome(href);
+  };
+
+  const handleRouteClick = (event, route) => {
+    event.preventDefault();
+    if (onNavigateRoute) {
+      onNavigateRoute(route);
+      return;
+    }
+    onNavigateHome('#contact');
   };
 
   const handleCourseClick = (event, route) => {
@@ -133,22 +143,22 @@ export default function Footer({
           </p>
           <div className="flex items-center gap-6">
             <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
+              href="/privacy-policy-3"
+              onClick={(e) => handleRouteClick(e, '/privacy-policy-3')}
               className="text-blue-200 opacity-25 text-xs hover:opacity-45 transition no-underline"
             >
               Privacy Policy
             </a>
             <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
+              href="/terms-conditions"
+              onClick={(e) => handleRouteClick(e, '/terms-conditions')}
               className="text-blue-200 opacity-25 text-xs hover:opacity-45 transition no-underline"
             >
               Terms of Service
             </a>
             <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
+              href="/terms-conditions"
+              onClick={(e) => handleRouteClick(e, '/terms-conditions')}
               className="text-blue-200 opacity-25 text-xs hover:opacity-45 transition no-underline"
             >
               Refund Policy
