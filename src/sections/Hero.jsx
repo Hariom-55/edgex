@@ -106,7 +106,7 @@ export default function Hero() {
                 onClick={(e) => handleAnchorClick(e, '#contact')}
                 className="btn-outline w-full sm:w-auto justify-center"
               >
-                Book a Free Session
+                Consult with Us
               </a>
             </div>
 
