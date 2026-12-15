@@ -7,8 +7,11 @@ export default function MobileMenu({
   isOpen,
   onClose,
   currentPage = 'home',
+  currentRoute = '/',
   onNavigateHome,
   onNavigateAbout,
+  onNavigateCourse,
+  onNavigateBlog,
 }) {
   const [isCoursesOpen, setIsCoursesOpen] = useState(false);
 
@@ -49,12 +52,16 @@ export default function MobileMenu({
       onNavigateAbout();
       return;
     }
+    if (link.href === '#insights' && onNavigateBlog) {
+      onNavigateBlog();
+      return;
+    }
     onNavigateHome(link.href);
   };
 
-  const handleCourseClick = (event, href) => {
+  const handleCourseClick = (event, route) => {
     event.preventDefault();
-    onNavigateHome(href, { block: 'center', inline: 'center' });
+    onNavigateCourse(route);
   };
 
   return (
@@ -79,7 +86,11 @@ export default function MobileMenu({
                 onClick={() => setIsCoursesOpen((prev) => !prev)}
                 aria-expanded={isCoursesOpen}
                 tabIndex={isOpen ? 0 : -1}
-                className="inline-flex items-center justify-between w-full text-left bg-transparent border-0 p-0 cursor-pointer text-white opacity-80 hover:opacity-100 font-heading text-2xl font-semibold"
+                className={`inline-flex items-center justify-between w-full text-left bg-transparent border-0 p-0 cursor-pointer font-heading text-2xl font-semibold ${
+                  currentPage === 'course'
+                    ? 'text-gold opacity-100'
+                    : 'text-white opacity-80 hover:opacity-100'
+                }`}
               >
                 <span className="inline-flex items-center gap-3">
                   <Icon name={link.icon} size={20} className="text-gold opacity-85" />
@@ -99,10 +110,14 @@ export default function MobileMenu({
                   {COURSE_MENU_ITEMS.map((item) => (
                     <a
                       key={item.id}
-                      href={item.href}
-                      onClick={(e) => handleCourseClick(e, item.href)}
+                      href={item.route}
+                      onClick={(e) => handleCourseClick(e, item.route)}
                       tabIndex={isOpen ? 0 : -1}
-                      className="!text-lg !font-medium !text-blue-200 hover:!text-gold"
+                      className={`!text-lg !font-medium ${
+                        currentRoute === item.route
+                          ? '!text-gold'
+                          : '!text-blue-200 hover:!text-gold'
+                      }`}
                     >
                       {item.label}
                     </a>
@@ -113,15 +128,23 @@ export default function MobileMenu({
           );
         }
 
-        const isActiveAbout = currentPage === 'about' && link.href === '#about';
+        const isActiveLink =
+          (currentPage === 'about' && link.href === '#about') ||
+          (currentPage === 'blog' && link.href === '#insights');
 
         return (
           <a
             key={link.href}
-            href={link.href === '#about' ? '/about' : link.href}
+            href={
+              link.href === '#about'
+                ? '/about'
+                : link.href === '#insights'
+                  ? '/blog'
+                  : link.href
+            }
             onClick={(e) => handleLinkClick(e, link)}
             tabIndex={isOpen ? 0 : -1}
-            className={`inline-flex items-center gap-3 ${isActiveAbout ? '!text-gold !opacity-100' : ''}`}
+            className={`inline-flex items-center gap-3 ${isActiveLink ? '!text-gold !opacity-100' : ''}`}
           >
             <Icon name={link.icon} size={20} className="text-gold opacity-85" />
             <span>{link.label}</span>

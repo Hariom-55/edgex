@@ -11,8 +11,11 @@ const INITIAL_VALUES = {
   questions: '',
 };
 
-export default function ContactForm() {
-  const [formData, setFormData] = useState(INITIAL_VALUES);
+export default function ContactForm({ preselectedCourse = '' }) {
+  const [formData, setFormData] = useState({
+    ...INITIAL_VALUES,
+    course: preselectedCourse || '',
+  });
   const [errors, setErrors] = useState({});
   const [submittedNote, setSubmittedNote] = useState('');
 

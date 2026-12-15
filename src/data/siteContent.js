@@ -8,16 +8,16 @@ export const NAV_LINKS = [
 ];
 
 export const COURSE_MENU_ITEMS = [
-  { id: 'commerce', label: '11th – 12th Commerce', href: '#course-commerce' },
-  { id: 'ca', label: 'CA', href: '#course-ca' },
-  { id: 'cfa', label: 'CFA', href: '#course-cfa' },
-  { id: 'acca', label: 'ACCA', href: '#course-acca' },
+  { id: 'commerce', label: '11th – 12th Commerce', route: '/11th-12th-commerce' },
+  { id: 'ca', label: 'CA', route: '/ca' },
+  { id: 'cfa', label: 'CFA', route: '/cfa' },
+  { id: 'acca', label: 'ACCA', route: '/acca' },
 ];
 
 export const HERO_INDICATORS = [
-  { title: 'CA · ACCA', subtitle: 'Professional Courses' },
-  { title: 'CFA', subtitle: 'All Levels' },
   { title: '11th · 12th', subtitle: 'Commerce Foundation' },
+  { title: 'CA · CFA', subtitle: 'Professional Courses' },
+  { title: 'ACCA', subtitle: 'Global Qualification' },
 ];
 
 export const VISION_MISSION = [
@@ -93,15 +93,15 @@ export const WHY_EDGEX_HIGHLIGHTS = [
 ];
 
 export const COURSE_OPTIONS = [
+  'Commerce 11th',
+  'Commerce 12th',
   'CA Foundation',
   'CA Inter',
   'CA Final',
-  'ACCA',
   'CFA Level 1',
   'CFA Level 2',
   'CFA Level 3',
-  'Commerce 11th',
-  'Commerce 12th',
+  'ACCA',
 ];
 
 export const CENTRE_OPTIONS = ['Borivali', 'Andheri East'];
@@ -126,12 +126,10 @@ export const QUICK_CONTACT = {
 };
 
 export const FOOTER_COURSES = [
-  { label: 'CA Foundation', href: '#courses' },
-  { label: 'CA Inter', href: '#courses' },
-  { label: 'CA Final', href: '#courses' },
-  { label: 'ACCA', href: '#courses' },
-  { label: 'CFA', href: '#courses' },
-  { label: 'Commerce 11-12', href: '#courses' },
+  { label: 'Commerce 11-12', route: '/11th-12th-commerce' },
+  { label: 'CA', route: '/ca' },
+  { label: 'CFA', route: '/cfa' },
+  { label: 'ACCA', route: '/acca' },
 ];
 
 export const FOOTER_QUICK_LINKS = [

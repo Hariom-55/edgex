@@ -1,9 +1,13 @@
 import { scrollToSection } from '../utils/scroll';
 import Icon from './Icon';
 
-export default function BlogCard({ article, featured = false }) {
+export default function BlogCard({ article, featured = false, onNavigate }) {
   const handleReadClick = (event) => {
     event.preventDefault();
+    if (article.href?.startsWith('/') && onNavigate) {
+      onNavigate(article.href);
+      return;
+    }
     scrollToSection(article.href || '#insights');
   };
 

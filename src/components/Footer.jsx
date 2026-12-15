@@ -7,14 +7,32 @@ import Icon from './Icon';
 import Logo from './Logo';
 import SocialLinks from './SocialLinks';
 
-export default function Footer({ onNavigateHome, onNavigateAbout }) {
+export default function Footer({
+  onNavigateHome,
+  onNavigateAbout,
+  onNavigateCourse,
+  onNavigateBlog,
+}) {
   const handleNavClick = (event, href) => {
     event.preventDefault();
     if (href === '#about') {
       onNavigateAbout();
       return;
     }
+    if (href === '#insights' && onNavigateBlog) {
+      onNavigateBlog();
+      return;
+    }
     onNavigateHome(href);
+  };
+
+  const handleCourseClick = (event, route) => {
+    event.preventDefault();
+    if (onNavigateCourse) {
+      onNavigateCourse(route);
+    } else {
+      onNavigateHome('#courses');
+    }
   };
 
   return (
@@ -49,8 +67,8 @@ export default function Footer({ onNavigateHome, onNavigateAbout }) {
               {FOOTER_COURSES.map((item) => (
                 <a
                   key={item.label}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
+                  href={item.route}
+                  onClick={(e) => handleCourseClick(e, item.route)}
                   className="block text-blue-200 opacity-45 text-sm hover:opacity-70 transition no-underline"
                 >
                   {item.label}
@@ -66,7 +84,13 @@ export default function Footer({ onNavigateHome, onNavigateAbout }) {
               {FOOTER_QUICK_LINKS.map((item) => (
                 <a
                   key={item.label}
-                  href={item.href === '#about' ? '/about' : item.href}
+                  href={
+                    item.href === '#about'
+                      ? '/about'
+                      : item.href === '#insights'
+                        ? '/blog'
+                        : item.href
+                  }
                   onClick={(e) => handleNavClick(e, item.href)}
                   className="block text-blue-200 opacity-45 text-sm hover:opacity-70 transition no-underline"
                 >

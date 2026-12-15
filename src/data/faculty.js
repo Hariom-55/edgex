@@ -2,6 +2,14 @@ import { FACULTY_ASSETS } from '../assets';
 
 export const FACULTY_MEMBERS = [
   {
+    name: 'CA/CS Nihal Bhatt',
+    subject: 'Founder',
+    designation: 'CA & Company Secretary',
+    image: FACULTY_ASSETS.caCsNihalBhatt,
+    imageAlt: 'Portrait placeholder for CA/CS Nihal Bhatt',
+    isFounder: true,
+  },
+  {
     name: 'CA Shashi Singh',
     subject: 'Income Tax',
     designation: 'Chartered Accountant',
@@ -56,13 +64,5 @@ export const FACULTY_MEMBERS = [
     image: FACULTY_ASSETS.neerajSharma,
     imageAlt: 'Portrait placeholder for Neeraj Sharma',
     isFounder: false,
-  },
-  {
-    name: 'CA/CS Nihal Bhatt',
-    subject: 'Founder',
-    designation: 'CA & Company Secretary',
-    image: FACULTY_ASSETS.caCsNihalBhatt,
-    imageAlt: 'Portrait placeholder for CA/CS Nihal Bhatt',
-    isFounder: true,
   },
 ];

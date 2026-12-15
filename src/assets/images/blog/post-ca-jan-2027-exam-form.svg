@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18295C" />
+      <stop offset="100%" stop-color="#2E3F66" />
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="22%" r="50%">
+      <stop offset="0%" stop-color="#E0C58F" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#18295C" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#bg)" />
+  <rect width="800" height="400" fill="url(#glow)" />
+  <circle cx="700" cy="70" r="150" stroke="#E0C58F" stroke-opacity="0.14" />
+  <circle cx="700" cy="70" r="95" stroke="#FFFFFF" stroke-opacity="0.07" />
+  <rect x="48" y="48" width="704" height="304" rx="18" stroke="#E0C58F" stroke-opacity="0.16" />
+  <rect x="84" y="96" width="48" height="3" rx="1.5" fill="#E0C58F" />
+  <text x="144" y="101" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2.4" fill="#E0C58F">ICAI EXAM FORM · JAN 2027</text>
+  <text x="84" y="190" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF">CA Exam Form Dates &amp; Checklist</text>
+  <text x="84" y="236" font-family="Inter, Arial, sans-serif" font-size="16" fill="#D9CBC2" fill-opacity="0.82">Foundation &amp; Intermediate SSP Guide</text>
+  <text x="84" y="312" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#E0C58F" fill-opacity="0.78">EDGEX LEARNING · KNOWLEDGE BASE</text>
+</svg>

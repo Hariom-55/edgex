@@ -4,7 +4,7 @@ import Reveal from '../components/Reveal';
 import { FEATURED_ARTICLE, SIDE_ARTICLES } from '../data/insights';
 import { scrollToSection } from '../utils/scroll';
 
-export default function Insights() {
+export default function Insights({ onNavigateBlog, onNavigateRoute }) {
   return (
     <section id="insights" className="bg-soft-white py-20 md:py-28 px-6 md:px-8">
       <div className="max-w-7xl mx-auto">
@@ -22,10 +22,14 @@ export default function Insights() {
           </div>
 
           <a
-            href="#insights"
+            href="/blog"
             onClick={(e) => {
               e.preventDefault();
-              scrollToSection('#insights');
+              if (onNavigateBlog) {
+                onNavigateBlog();
+              } else {
+                scrollToSection('#insights');
+              }
             }}
             className="text-royal text-sm font-semibold flex items-center gap-1 mt-4 md:mt-0 no-underline font-heading hover:opacity-80 transition"
           >
@@ -35,11 +39,11 @@ export default function Insights() {
         </Reveal>
 
         <Reveal className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <BlogCard article={FEATURED_ARTICLE} featured />
+          <BlogCard article={FEATURED_ARTICLE} featured onNavigate={onNavigateRoute} />
 
           <div className="space-y-5">
             {SIDE_ARTICLES.map((article) => (
-              <BlogCard key={article.id} article={article} />
+              <BlogCard key={article.id} article={article} onNavigate={onNavigateRoute} />
             ))}
           </div>
         </Reveal>

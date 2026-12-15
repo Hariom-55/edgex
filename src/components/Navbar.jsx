@@ -9,8 +9,11 @@ export default function Navbar({
   onToggleMenu,
   onCloseMenu,
   currentPage = 'home',
+  currentRoute = '/',
   onNavigateHome,
   onNavigateAbout,
+  onNavigateCourse,
+  onNavigateBlog,
 }) {
   const isScrolled = useNavbarScroll(60);
   const [isCoursesOpen, setIsCoursesOpen] = useState(false);
@@ -68,14 +71,21 @@ export default function Navbar({
       return;
     }
 
+    if (link.href === '#insights' && onNavigateBlog) {
+      onNavigateBlog();
+      return;
+    }
+
     onNavigateHome(link.href);
   };
 
-  const handleCourseSelect = (event, href) => {
+  const handleCourseSelect = (event, route) => {
     event.preventDefault();
     setIsCoursesOpen(false);
-    onNavigateHome(href, { block: 'center', inline: 'center' });
+    onNavigateCourse(route);
   };
+
+  const isCourseActive = currentPage === 'course';
 
   return (
     <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`} id="navbar" aria-label="Main navigation">
@@ -98,6 +108,7 @@ export default function Navbar({
         <div className="desktop-nav flex items-center gap-7">
           {NAV_LINKS.map((link) => {
             if (link.hasDropdown) {
+              const highlightCourses = isCoursesOpen || isCourseActive;
               return (
                 <div
                   key={link.href}
@@ -112,7 +123,7 @@ export default function Navbar({
                     aria-expanded={isCoursesOpen}
                     aria-haspopup="menu"
                     className={`nav-link inline-flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer ${
-                      isCoursesOpen
+                      highlightCourses
                         ? isScrolled
                           ? '!text-[#C99B3B]'
                           : '!text-gold'
@@ -143,17 +154,24 @@ export default function Navbar({
                           boxShadow: '0 14px 36px rgba(17, 34, 80, 0.14)',
                         }}
                       >
-                        {COURSE_MENU_ITEMS.map((item) => (
-                          <a
-                            key={item.id}
-                            role="menuitem"
-                            href={item.href}
-                            onClick={(e) => handleCourseSelect(e, item.href)}
-                            className="block px-4 py-2.5 rounded-lg text-sm font-medium text-navy hover:bg-soft-white hover:text-royal transition no-underline font-sans"
-                          >
-                            {item.label}
-                          </a>
-                        ))}
+                        {COURSE_MENU_ITEMS.map((item) => {
+                          const isCurrentItem = currentRoute === item.route;
+                          return (
+                            <a
+                              key={item.id}
+                              role="menuitem"
+                              href={item.route}
+                              onClick={(e) => handleCourseSelect(e, item.route)}
+                              className={`block px-4 py-2.5 rounded-lg text-sm font-medium transition no-underline font-sans ${
+                                isCurrentItem
+                                  ? 'bg-soft-white text-royal font-semibold'
+                                  : 'text-navy hover:bg-soft-white hover:text-royal'
+                              }`}
+                            >
+                              {item.label}
+                            </a>
+                          );
+                        })}
                       </div>
                     </div>
                   )}
@@ -161,15 +179,23 @@ export default function Navbar({
               );
             }
 
-            const isActiveAbout = currentPage === 'about' && link.href === '#about';
+            const isActiveLink =
+              (currentPage === 'about' && link.href === '#about') ||
+              (currentPage === 'blog' && link.href === '#insights');
 
             return (
               <a
                 key={link.href}
-                href={link.href === '#about' ? '/about' : link.href}
+                href={
+                  link.href === '#about'
+                    ? '/about'
+                    : link.href === '#insights'
+                      ? '/blog'
+                      : link.href
+                }
                 onClick={(e) => handleLinkClick(e, link)}
                 className={`nav-link ${
-                  isActiveAbout ? (isScrolled ? '!text-[#C99B3B]' : '!text-gold') : ''
+                  isActiveLink ? (isScrolled ? '!text-[#C99B3B]' : '!text-gold') : ''
                 }`}
               >
                 {link.label}

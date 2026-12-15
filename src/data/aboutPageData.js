@@ -19,6 +19,14 @@ export const ABOUT_ADVISORS = [
     imageAlt: 'Faculty portrait placeholder for CA/CS Nihal Bhatt',
   },
   {
+    id: 'shashi-singh',
+    name: 'CA Shashi Singh',
+    credential: 'CA',
+    slideIndex: 1,
+    image: FACULTY_PORTRAIT_ASSETS.shashiSingh,
+    imageAlt: 'Faculty portrait placeholder for CA Shashi Singh',
+  },
+  {
     id: 'nimeet-piti',
     name: 'CA/CS Nimeet Piti',
     credential: 'CA/CS',
@@ -35,14 +43,6 @@ export const ABOUT_ADVISORS = [
     imageAlt: 'Faculty portrait placeholder for CA Dharmesh Sampat',
   },
   {
-    id: 'shashi-singh',
-    name: 'CA Shashi Singh',
-    credential: 'CA',
-    slideIndex: 1,
-    image: FACULTY_PORTRAIT_ASSETS.shashiSingh,
-    imageAlt: 'Faculty portrait placeholder for CA Shashi Singh',
-  },
-  {
     id: 'jignesh-chedda',
     name: 'Jignesh Chedda',
     credential: 'MCA',
@@ -52,11 +52,11 @@ export const ABOUT_ADVISORS = [
   },
   {
     id: 'paresh-dalal',
-    name: 'Paresh Dalal',
+    name: 'CA Paresh Dalal',
     credential: 'CA',
     slideIndex: 5,
     image: FACULTY_PORTRAIT_ASSETS.pareshDalal,
-    imageAlt: 'Faculty portrait placeholder for Paresh Dalal',
+    imageAlt: 'Faculty portrait placeholder for CA Paresh Dalal',
   },
   {
     id: 'rohit-shroff',

@@ -1,7 +1,13 @@
-import { scrollToSection } from '../utils/scroll';
 import Icon from './Icon';
 
-export default function CourseCard({ course }) {
+export default function CourseCard({ course, onSelectCourse }) {
+  const handleSelect = (event) => {
+    if (onSelectCourse && course.route) {
+      event.preventDefault();
+      onSelectCourse(course.route);
+    }
+  };
+
   return (
     <article
       id={`course-${course.id}`}
@@ -63,11 +69,8 @@ export default function CourseCard({ course }) {
         </div>
 
         <a
-          href="#contact"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToSection('#contact');
-          }}
+          href={course.route || '#contact'}
+          onClick={handleSelect}
           className="text-royal text-sm font-semibold inline-flex items-center gap-1 no-underline font-heading hover:opacity-80 transition"
         >
           Learn More

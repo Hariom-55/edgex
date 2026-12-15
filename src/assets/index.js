@@ -37,6 +37,18 @@ import blogCfaLevel1Tips from './images/blog/blog-cfa-level-1-tips.svg';
 import blogAccaIndiaDemand from './images/blog/blog-acca-india-demand.svg';
 import blogCommerceAfter10th from './images/blog/blog-commerce-after-10th.svg';
 
+import postCfaLevel1Plan from './images/blog/post-cfa-level-1-6-month-plan.svg';
+import postWillAiReplaceAccountants from './images/blog/post-will-ai-replace-accountants.svg';
+import postCfaVsCaVsAcca from './images/blog/post-cfa-vs-ca-vs-acca.svg';
+import postCaInterStudyMaterial from './images/blog/post-ca-inter-study-material.svg';
+import postAcca2027Changes from './images/blog/post-acca-2027-changes.svg';
+import postCaJan2027ExamForm from './images/blog/post-ca-jan-2027-exam-form.svg';
+import postCaInterJan2027Plan from './images/blog/post-ca-inter-jan-2027-study-plan.svg';
+import postCaFoundationJan2027Plan from './images/blog/post-ca-foundation-jan-2027-plan.svg';
+import postCaCoachingClassesGuide from './images/blog/post-ca-coaching-classes-guide.svg';
+import postCaFoundationStrategies from './images/blog/post-ca-foundation-study-strategies.svg';
+import postCaInterManageSubjects from './images/blog/post-ca-inter-manage-multiple-subjects.svg';
+
 export const BRAND_ASSETS = {
   logo: edgexLogo,
   logoLight: edgexLogoLight,
@@ -88,4 +100,15 @@ export const BLOG_ASSETS = {
   cfaLevel1Tips: blogCfaLevel1Tips,
   accaIndiaDemand: blogAccaIndiaDemand,
   commerceAfter10th: blogCommerceAfter10th,
+  postCfaLevel1Plan,
+  postWillAiReplaceAccountants,
+  postCfaVsCaVsAcca,
+  postCaInterStudyMaterial,
+  postAcca2027Changes,
+  postCaJan2027ExamForm,
+  postCaInterJan2027Plan,
+  postCaFoundationJan2027Plan,
+  postCaCoachingClassesGuide,
+  postCaFoundationStrategies,
+  postCaInterManageSubjects,
 };

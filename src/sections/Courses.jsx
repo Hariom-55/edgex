@@ -5,7 +5,7 @@ import SectionHeading from '../components/SectionHeading';
 import { COURSES } from '../data/courses';
 import { scrollToSection } from '../utils/scroll';
 
-export default function Courses() {
+export default function Courses({ onSelectCourse }) {
   return (
     <section id="courses" className="bg-white py-20 md:py-28 px-6 md:px-8">
       <div className="max-w-7xl mx-auto">
@@ -26,7 +26,7 @@ export default function Courses() {
 
         <Reveal className="course-scroll">
           {COURSES.map((course) => (
-            <CourseCard key={course.id} course={course} />
+            <CourseCard key={course.id} course={course} onSelectCourse={onSelectCourse} />
           ))}
         </Reveal>
 

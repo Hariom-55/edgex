@@ -3,7 +3,7 @@ import Icon from '../components/Icon';
 import Reveal from '../components/Reveal';
 import { CENTRES, QUICK_CONTACT } from '../data/siteContent';
 
-export default function Contact() {
+export default function Contact({ preselectedCourse = '' }) {
   return (
     <section id="contact" className="bg-white py-20 md:py-28 px-6 md:px-8">
       <div className="max-w-7xl mx-auto">
@@ -21,7 +21,7 @@ export default function Contact() {
               Fill in the form and our academic counsellors will reach out within 24 hours.
             </p>
 
-            <ContactForm />
+            <ContactForm key={preselectedCourse || 'default'} preselectedCourse={preselectedCourse} />
           </Reveal>
 
           {/* Contact info */}
