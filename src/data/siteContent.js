@@ -104,12 +104,18 @@ export const COURSE_OPTIONS = [
   'ACCA',
 ];
 
-export const CENTRE_OPTIONS = ['Borivali', 'Andheri East'];
+export const CENTRE_OPTIONS = ['Borivali', 'Borivali West', 'Andheri East'];
 
 export const CENTRES = [
   {
     name: 'Borivali Centre',
     address: '2nd Floor, Siddharth Arcade, Opposite Manubhai Jewellers, Borivali, Mumbai',
+    phone: '+91 98200 88974',
+  },
+  {
+    name: 'Borivali West Centre',
+    address:
+      'Opp EYENATION, Siddharth Arcade L.T Road, Factory Ln, Junction, Borivali West, Mumbai, Maharashtra 400092',
     phone: '+91 98200 88974',
   },
   {

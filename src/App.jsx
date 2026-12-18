@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Footer from './components/Footer';
 import MobileMenu from './components/MobileMenu';
 import Navbar from './components/Navbar';
+import Chatbot from './components/chatbot/Chatbot';
 import { BLOG_POST_BY_ROUTE } from './data/blogPosts';
 import { COURSE_PAGES, COURSE_ROUTE_LIST } from './data/coursePagesData';
 import { LEGAL_PAGES, LEGAL_ROUTE_ALIASES } from './data/legalPagesData';
@@ -239,6 +240,8 @@ export default function App() {
         onNavigateBlog={() => navigateBlog()}
         onNavigateRoute={navigateRoute}
       />
+
+      <Chatbot onNavigateRoute={navigateRoute} onNavigateHome={navigateHome} />
     </>
   );
 }

@@ -28,11 +28,11 @@ export default function Contact({ preselectedCourse = '' }) {
           <Reveal style={{ transitionDelay: '0.15s' }}>
             <div className="bg-navy rounded-2xl p-7 md:p-8 pattern-dots mb-6">
               <h3 className="text-white font-bold text-lg mb-6 font-heading">Our Centres</h3>
-              <div className="space-y-5">
+              <div className="space-y-4">
                 {CENTRES.map((centre) => (
                   <div
                     key={centre.name}
-                    className="rounded-xl p-5"
+                    className="rounded-xl p-4 sm:p-5"
                     style={{
                       background: 'rgba(255,255,255,0.04)',
                       border: '1px solid rgba(255,255,255,0.08)',
