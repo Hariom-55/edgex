@@ -86,10 +86,10 @@ export const CHATBOT_FAQS = [
   {
     id: 'faq-contact',
     category: 'contact',
-    keywords: ['contact', 'phone', 'email', 'location', 'centre', 'borivali', 'andheri', 'timings', 'hours'],
+    keywords: ['contact', 'phone', 'email', 'location', 'centre', 'borivali', 'kandivali', 'andheri', 'timings', 'hours'],
     question: 'Where are EdgeX centres located and how can I contact you?',
     answer:
-      'We have Mumbai centres in Borivali and Andheri East (open Mon – Sat, 9:00 AM – 7:00 PM):\n• Borivali Centre: 2nd Floor, Siddharth Arcade, Opp. Manubhai Jewellers, Borivali, Mumbai (+91 98200 88974)\n• Borivali West Centre: Opp EYENATION, Siddharth Arcade L.T Road, Factory Ln, Junction, Borivali West, Mumbai, Maharashtra 400092 (+91 98200 88974)\n• Andheri East Centre: 401, 4th Floor, B Wing, Vertex Vikas, Andheri East, Mumbai 400069 (+91 85910 21923)\n• Email: edex@gmail.com',
+      'We have Mumbai centres in Borivali, Kandivali, and Andheri East (open Mon – Sat, 9:00 AM – 7:00 PM):\n• Borivali Centre: 2nd Floor, Siddharth Arcade, Opp. Manubhai Jewellers, Borivali, Mumbai (+91 98200 88974)\n• Kandivali Centre: Office No 33, First Floor, 10th Central Mall, Kandivali, Mahavir Nagar, Kandivali, Mumbai, Maharashtra 400067 (+91 98200 88974)\n• Andheri East Centre: 401, 4th Floor, B Wing, Vertex Vikas, Andheri East, Mumbai 400069 (+91 85910 21923)\n• Email: edex@gmail.com',
     followUpActions: [
       { label: 'Start Admission Enquiry', action: 'start_enquiry' },
       { label: 'Main Menu', action: 'main_menu' },
